@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Hempshaw Motor – Professional MOT, Diagnostics & Servicing in Stockport. Trusted local garage since 2008.">
+<title>Hempshaw Motor | MOT & Vehicle Services Stockport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0a;
+  --dark:#111111;
+  --card:#181818;
+  --card2:#1f1f1f;
+  --border:rgba(255,255,255,0.08);
+  --green:#22c55e;
+  --green2:#16a34a;
+  --green3:#4ade80;
+  --greenglow:rgba(34,197,94,0.25);
+  --white:#ffffff;
+  --text:#e8e8e8;
+  --muted:#888;
+  --nav-h:70px;
+  --r:10px;
+  --font-head:'Barlow Condensed',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--text);font-family:var(--font-body);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--green);border-radius:3px}
+
+/* UTILS */
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.section{padding:96px 0}
+.label{font-family:var(--font-head);font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.h2{font-family:var(--font-head);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;text-transform:uppercase;letter-spacing:.5px;line-height:1;color:var(--white);margin-bottom:14px}
+.sub{font-size:.95rem;color:var(--muted);max-width:500px;line-height:1.7}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:6px;font-family:var(--font-head);font-size:.95rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .22s;border:none;outline:none}
+.btn-green{background:var(--green);color:#000;box-shadow:0 0 0 rgba(34,197,94,0)}
+.btn-green:hover{background:var(--green3);box-shadow:0 0 28px var(--greenglow);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.25)}
+.btn-outline:hover{border-color:var(--white);background:rgba(255,255,255,.05);transform:translateY(-2px)}
+.btn-dark{background:var(--card);color:var(--white);border:1px solid var(--border)}
+.btn-dark:hover{border-color:var(--green);color:var(--green)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ANNOUNCE BAR */
+.bar{background:var(--green);text-align:center;padding:9px 20px;font-family:var(--font-head);font-size:.78rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#000;position:relative;z-index:1001}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);display:flex;align-items:center;transition:background .3s,box-shadow .3s}
+#nav.sc{background:rgba(10,10,10,.96);backdrop-filter:blur(18px);box-shadow:0 1px 0 var(--border)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;width:100%}
+/* LOGO — replace with <img src="logo.png" style="height:40px"> */
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head)}
+.logo-icon{width:36px;height:36px;background:var(--green);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:20px;height:20px;fill:#000}
+.logo-txt span:first-child{display:block;font-size:1.2rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--white)}
+.logo-txt span:last-child{display:block;font-size:.6rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{padding:8px 13px;font-family:var(--font-head);font-size:.82rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border-radius:6px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--white);background:rgba(255,255,255,.04)}
+.nav-cta{margin-left:8px;background:var(--green)!important;color:#000!important;padding:8px 18px!important}
+.nav-cta:hover{background:var(--green3)!important;box-shadow:0 0 20px var(--greenglow)!important}
+.tog{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.tog span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:all .3s}
+.mob{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(10,10,10,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:999;padding:14px 24px 22px;flex-direction:column;gap:3px}
+.mob.open{display:flex}
+.mob a{padding:12px 14px;font-family:var(--font-head);font-size:.95rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border-radius:8px;transition:color .2s,background .2s}
+.mob a:hover{color:var(--white);background:rgba(255,255,255,.04)}
+.mob .mcta{margin-top:8px;background:var(--green);color:#000;text-align:center}
+
+/* HERO */
+#home{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{
+position:absolute;
+inset:0;
+background:
+linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+url('hero.jpg');
+background-size:cover;
+background-position:center;
+}
+.hero-bg::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(34,197,94,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(34,197,94,.055) 1px,transparent 1px);
+  background-size:64px 64px;animation:gs 18s linear infinite}
+.hero-bg::after{content:'';position:absolute;bottom:-80px;right:-80px;width:700px;height:500px;
+  background:radial-gradient(ellipse,rgba(34,197,94,.1) 0%,transparent 65%);pointer-events:none}
+@keyframes gs{from{background-position:0 0}to{background-position:64px 64px}}
+.hero-left{position:relative;z-index:2;padding-top:var(--nav-h)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);border-radius:100px;padding:6px 14px;font-family:var(--font-head);font-size:.73rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:22px;animation:fup .8s ease both}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-h1{font-family:var(--font-head);font-size:clamp(3rem,9vw,7.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-1px;line-height:.93;color:var(--white);margin-bottom:18px;animation:fup .8s .1s ease both}
+.hero-h1 em{font-style:normal;-webkit-text-stroke:1.5px var(--green);color:transparent}
+.hero-p{font-size:1rem;color:var(--muted);max-width:460px;line-height:1.75;margin-bottom:32px;animation:fup .8s .2s ease both}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;animation:fup .8s .3s ease both}
+.hero-stats{display:flex;gap:36px;margin-top:52px;padding-top:36px;border-top:1px solid var(--border);animation:fup .8s .4s ease both;flex-wrap:wrap}
+.hs-num{font-family:var(--font-head);font-size:2.2rem;font-weight:900;color:var(--white);line-height:1}
+.hs-num s{color:var(--green);text-decoration:none}
+.hs-lbl{font-size:.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+@keyframes fup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* WHY US STRIP */
+.strip{background:var(--green);padding:18px 0}
+.strip-inner{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.strip-item{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#000}
+
+/* SERVICES */
+#services{background:var(--dark)}
+.svc-hd{margin-bottom:52px}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:26px 22px;cursor:pointer;position:relative;overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.sc:hover{transform:translateY(-6px);border-color:rgba(34,197,94,.35);box-shadow:0 20px 48px rgba(0,0,0,.5)}
+.sc:hover::before{transform:scaleX(1)}
+.si{width:46px;height:46px;background:rgba(34,197,94,.1);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:1.3rem;transition:background .3s}
+.sc:hover .si{background:rgba(34,197,94,.2)}
+.sn{font-family:var(--font-head);font-size:1.05rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--white);margin-bottom:7px}
+.sd{font-size:.83rem;color:var(--muted);line-height:1.6}
+.sarr{position:absolute;bottom:18px;right:18px;color:var(--green);opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
+.sc:hover .sarr{opacity:1;transform:translateX(0)}
+
+/* PLATE LOOKUP */
+#lookup{background:var(--black)}
+.look-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.plate-box{display:flex;align-items:stretch;border-radius:8px;overflow:hidden;border:2.5px solid #f5c000;max-width:400px;margin:28px 0 6px;box-shadow:0 4px 32px rgba(0,0,0,.4)}
+.pflag{background:#003399;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 11px;gap:3px;min-width:46px}
+.pflag .st{color:#f5c000;font-size:5.5px;letter-spacing:2px}
+.pflag .gb{font-family:var(--font-head);font-size:.82rem;font-weight:800;color:#fff;letter-spacing:1px}
+#preg{flex:1;background:#f5c000;border:none;padding:13px 14px;font-family:var(--font-head);font-size:2rem;font-weight:900;letter-spacing:6px;text-transform:uppercase;color:#111;outline:none;width:100%}
+#preg::placeholder{color:rgba(0,0,0,.32);letter-spacing:4px;font-size:1.5rem}
+.plbtn{background:var(--green);color:#000;border:none;padding:0 20px;font-family:var(--font-head);font-size:.88rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s;white-space:nowrap}
+.plbtn:hover{background:var(--green3)}
+#vres{display:none}
+.vcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.vc{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:15px;animation:fup .4s ease both}
+.vl{font-size:.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.vv{font-family:var(--font-head);font-size:1.1rem;font-weight:800;color:var(--white);text-transform:uppercase}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pc{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:15px;display:flex;justify-content:space-between;align-items:center;animation:fup .4s ease both;transition:border-color .2s}
+.pc:hover{border-color:rgba(34,197,94,.3)}
+.pn{font-size:.8rem;color:var(--muted)}
+.pp{font-family:var(--font-head);font-size:1.05rem;font-weight:800;color:var(--green)}
+
+/* BOOKING */
+#booking{background:var(--dark)}
+.book-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
+.perks{margin-top:32px;display:flex;flex-direction:column;gap:14px}
+.perk{display:flex;align-items:flex-start;gap:13px}
+.pi{width:38px;height:38px;min-width:38px;background:rgba(34,197,94,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.pt strong{display:block;font-weight:600;color:var(--white);font-size:.88rem}
+.pt span{font-size:.8rem;color:var(--muted)}
+.fw{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:34px 30px}
+.fw h3{font-family:var(--font-head);font-size:1.45rem;font-weight:800;text-transform:uppercase;color:var(--white);margin-bottom:22px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fg{margin-bottom:13px}
+.fg label{display:block;font-size:.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:11px 13px;font-family:var(--font-body);font-size:.88rem;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.1)}
+.fg select{cursor:pointer}
+.fg select option{background:var(--card)}
+.fg textarea{resize:vertical;min-height:88px}
+.subbtn{width:100%;background:var(--green);color:#000;border:none;border-radius:7px;padding:14px;font-family:var(--font-head);font-size:.95rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:4px}
+.subbtn:hover{background:var(--green3);box-shadow:0 0 28px var(--greenglow);transform:translateY(-1px)}
+
+/* POPUP */
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.pop.show{opacity:1;pointer-events:all}
+.pop-card{background:var(--card);border:1px solid rgba(34,197,94,.3);border-radius:14px;padding:38px 34px;max-width:400px;width:90%;text-align:center;transform:scale(.92);transition:transform .3s}
+.pop.show .pop-card{transform:scale(1)}
+.pop-card .ico{font-size:2.8rem;margin-bottom:14px}
+.pop-card h3{font-family:var(--font-head);font-size:1.7rem;font-weight:800;text-transform:uppercase;color:var(--white);margin-bottom:9px}
+.pop-card p{color:var(--muted);font-size:.88rem;margin-bottom:20px}
+
+/* ABOUT */
+#about{background:var(--black)}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+/* REPLACE ABOUT IMAGE: swap .ab-img-ph with <img src="garage.jpg" style="border-radius:14px;width:100%"> */
+.ab-img-ph{border-radius:14px;aspect-ratio:4/3;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ab-img-ph::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 28px,rgba(34,197,94,.03) 28px,rgba(34,197,94,.03) 29px)}
+.ab-img-txt{font-family:var(--font-head);font-size:.78rem;font-weight:600;letter-spacing:2px;color:var(--muted);text-transform:uppercase;z-index:1;text-align:center}
+.ab-badge{position:absolute;bottom:-18px;right:-18px;background:var(--green);border-radius:10px;padding:18px 20px;text-align:center;box-shadow:0 8px 32px rgba(34,197,94,.35)}
+.ab-badge strong{display:block;font-family:var(--font-head);font-size:2.4rem;font-weight:900;color:#000;line-height:1}
+.ab-badge span{font-size:.65rem;color:rgba(0,0,0,.7);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.ab-pts{margin:24px 0;display:flex;flex-direction:column;gap:12px}
+.ab-pt{display:flex;align-items:flex-start;gap:11px}
+.ab-dot{width:7px;height:7px;min-width:7px;border-radius:50%;background:var(--green);margin-top:8px}
+.ab-pt p{font-size:.88rem;color:var(--muted);line-height:1.65}
+.ab-pt p strong{color:var(--text)}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.ccard{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:18px 14px;text-align:center}
+.cn{font-family:var(--font-head);font-size:1.9rem;font-weight:900;color:var(--white);line-height:1}
+.cn s{color:var(--green);text-decoration:none}
+.cl{font-size:.7rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+
+/* REVIEWS */
+#reviews{background:var(--dark)}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:44px}
+.rc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:26px 22px;transition:transform .28s,border-color .28s,box-shadow .28s}
+.rc:hover{transform:translateY(-5px);border-color:rgba(34,197,94,.25);box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.stars{color:var(--green);font-size:.95rem;margin-bottom:12px}
+.rt{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:18px;font-style:italic}
+.ra{display:flex;align-items:center;gap:11px}
+.rav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:1.05rem;font-weight:800;color:#000}
+.rn{font-size:.86rem;font-weight:600;color:var(--white)}
+.rv2{font-size:.74rem;color:var(--muted);margin-top:2px}
+
+/* CONTACT */
+#contact{background:var(--black)}
+.ct-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start}
+.ct-info{display:flex;flex-direction:column;gap:22px}
+.ci{display:flex;gap:14px;align-items:flex-start}
+.cii{width:42px;height:42px;min-width:42px;background:rgba(34,197,94,.1);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.cil{font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.civ{font-size:.92rem;color:var(--white);font-weight:500}
+.civ a{color:var(--white);transition:color .2s}
+.civ a:hover{color:var(--green)}
+.hrs{display:grid;grid-template-columns:1fr 1fr;gap:5px 20px;margin-top:6px}
+.hr{font-size:.83rem;display:flex;justify-content:space-between;gap:8px}
+.hd{color:var(--muted)}.ht{color:var(--white);font-weight:500}
+.map-ph{margin-top:24px;border-radius:10px;height:190px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;cursor:pointer;transition:border-color .2s}
+.map-ph:hover{border-color:rgba(34,197,94,.3)}
+.map-ph p{font-size:.8rem;color:var(--muted);font-weight:500}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid var(--border);padding:56px 0 28px}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px}
+.ft-brand p{font-size:.83rem;color:var(--muted);margin-top:12px;line-height:1.7;max-width:250px}
+.ft-col h4{font-family:var(--font-head);font-size:.76rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.ft-col ul{display:flex;flex-direction:column;gap:9px}
+.ft-col ul li a{font-size:.85rem;color:var(--muted);transition:color .2s}
+.ft-col ul li a:hover{color:var(--white)}
+.socials{display:flex;gap:9px;margin-top:6px}
+.soc{width:36px;height:36px;background:var(--card);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer;transition:all .2s}
+.soc:hover{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.3)}
+.ft-bot{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ft-bot p{font-size:.78rem;color:var(--muted)}
+.ft-bot a{color:var(--muted);transition:color .2s}
+.ft-bot a:hover{color:var(--white)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .look-wrap{grid-template-columns:1fr}
+  .ab-grid{grid-template-columns:1fr;gap:48px}
+  .book-grid{grid-template-columns:1fr}
+  .ct-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  :root{--nav-h:62px}
+  .section{padding:70px 0}
+  .nav-links{display:none}
+  .tog{display:flex}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .counters{grid-template-columns:1fr}
+  .pcards{grid-template-columns:1fr}
+  .vcards{grid-template-columns:1fr}
+  .strip-inner{gap:20px}
+  .ft-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .svc-grid{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column}
+  .hero-btns .btn{width:100%;justify-content:center}
+  .fr{grid-template-columns:1fr}
+  .hrs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCE BAR -->
+<div class="bar">🔧 &nbsp;MOT from £39.99 &nbsp;·&nbsp; Same-Day Slots Available &nbsp;·&nbsp; Call 0161 480 0682</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="container nav-in">
+    <!-- LOGO: replace with <img src="garage.jpg" alt="garage" style="height:40px" alt="Hempshaw Motor"> -->
+    <a href="#home" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 11l1.5-4.5h11L19 11M3 17h1v1a1 1 0 002 0v-1h12v1a1 1 0 002 0v-1h1v-5l-2-5H5L3 12v5zm4-2.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm10 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>
+      </div>
+      <div class="logo-txt"><span>Hempshaw</span><span>Motor</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#booking">Book MOT</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:01614800682" class="nav-cta btn">📞 Call Now</a>
+    </div>
+    <button class="tog" id="tog"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mob" id="mob">
+  <a href="#home" onclick="cm()">Home</a>
+  <a href="#services" onclick="cm()">Services</a>
+  <a href="#booking" onclick="cm()">Book MOT</a>
+  <a href="#about" onclick="cm()">About</a>
+  <a href="#contact" onclick="cm()">Contact</a>
+  <a href="tel:01614800682" class="mcta" onclick="cm()">📞 0161 480 0682</a>
+</div>
+
+<!-- HERO -->
+<!-- HERO BG IMAGE: add background-image:url('hero.jpg') to .hero-bg in CSS -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="container hero-left">
+    <div class="badge">✦ Trusted Stockport Garage Since 2008</div>
+    <h1 class="hero-h1">Professional<br>MOT &amp; <em>Vehicle</em><br>Services</h1>
+    <p class="hero-p">Trusted MOTs, diagnostics, servicing and repairs for all vehicle types — right here in Stockport, SK1.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn btn-green">🗓 Book Your MOT</a>
+      <a href="tel:01614800682" class="btn btn-outline">📞 0161 480 0682</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hs-num"><span class="count" data-t="4800">0</span><s>+</s></div><div class="hs-lbl">Vehicles Serviced</div></div>
+      <div><div class="hs-num"><span class="count" data-t="3200">0</span><s>+</s></div><div class="hs-lbl">MOTs Completed</div></div>
+      <div><div class="hs-num"><span class="count" data-t="16">0</span><s>+</s></div><div class="hs-lbl">Years Experience</div></div>
+      <div><div class="hs-num"><span class="count" data-t="98">0</span><s>%</s></div><div class="hs-lbl">5-Star Reviews</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="container strip-inner">
+    <div class="strip-item">✓ DVSA Authorised</div>
+    <div class="strip-item">✓ No Hidden Charges</div>
+    <div class="strip-item">✓ Same-Day MOT</div>
+    <div class="strip-item">✓ All Makes &amp; Models</div>
+    <div class="strip-item">✓ Health Checks Available</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+<div class="svc-hd rv">
+  <div class="label">What We Do</div>
+  <h2 class="h2">Our Services</h2>
+  <p class="sub">Choose a service below to start your booking request.</p>
+</div>
+    <div class="svc-grid">
+
+  <div class="sc rv" onclick="selectService('MOT Test')">
+    <div class="si">🔬</div>
+    <div class="sn">MOT Testing</div>
+    <div class="sd">Official MOT testing for cars and light vehicles.</div>
+    <div style="margin-top:10px;color:var(--green);font-family:var(--font-head);font-weight:800;letter-spacing:1px;">From £39.99</div>
+    <span class="sarr">→</span>
+  </div>
+
+  <div class="sc rv d1" onclick="selectService('Diagnostics')">
+    <div class="si">💻</div>
+    <div class="sn">Vehicle Diagnostics</div>
+    <div class="sd">Fault finding and warning light diagnostics using modern equipment.</div>
+    <div style="margin-top:10px;color:var(--green);font-family:var(--font-head);font-weight:800;letter-spacing:1px;">From £40</div>
+    <span class="sarr">→</span>
+  </div>
+
+  <div class="sc rv d2" onclick="selectService('Full Service')">
+    <div class="si">⚙️</div>
+    <div class="sn">Full Servicing</div>
+    <div class="sd">Interim, full and major servicing depending on your vehicle needs.</div>
+    <div style="margin-top:10px;color:var(--green);font-family:var(--font-head);font-weight:800;letter-spacing:1px;">Enquire for Price</div>
+    <span class="sarr">→</span>
+  </div>
+
+  <div class="sc rv d3" onclick="selectService('Brakes')">
+    <div class="si">🛞</div>
+    <div class="sn">Brakes</div>
+    <div class="sd">Brake pads, discs, checks and repairs for safe stopping performance.</div>
+    <div style="margin-top:10px;color:var(--green);font-family:var(--font-head);font-weight:800;letter-spacing:1px;">Enquire for Price</div>
+    <span class="sarr">→</span>
+  </div>
+
+  <div class="sc rv" onclick="selectService('Tyres')">
+    <div class="si">🔄</div>
+    <div class="sn">Tyres</div>
+    <div class="sd">Tyre checks, fitting, balancing and replacement options available.</div>
+    <div style="margin-top:10px;color:var(--green);font-family:var(--font-head);font-weight:800;letter-spacing:1px;">Enquire for Price</div>
+    <span class="sarr">→</span>
+  </div>
+
+  <div class="sc rv d1" onclick="selectService('Battery')">
+    <div class="si">🔋</div>
+    <div class="sn">Batteries</div>
+    <div class="sd">Battery testing and replacement for most vehicle makes and models.</div>
+    <div style="margin-top:10px;color:var(--green);font-family:var(--font-head);font-weight:800;letter-spacing:1px;">Enquire for Price</div>
+    <span class="sarr">→</span>
+  </div>
+
+  <div class="sc rv d2" onclick="selectService('Air Conditioning')">
+    <div class="si">❄️</div>
+    <div class="sn">Air Conditioning</div>
+    <div class="sd">Air conditioning checks, regas and fault diagnosis.</div>
+    <div style="margin-top:10px;color:var(--green);font-family:var(--font-head);font-weight:800;letter-spacing:1px;">Enquire for Price</div>
+    <span class="sarr">→</span>
+  </div>
+
+  <div class="sc rv d3" onclick="selectService('Other')">
+    <div class="si">🔩</div>
+    <div class="sn">Clutches</div>
+    <div class="sd">Clutch inspections, repairs and replacements quoted by vehicle.</div>
+    <div style="margin-top:10px;color:var(--green);font-family:var(--font-head);font-weight:800;letter-spacing:1px;">Enquire for Price</div>
+    <span class="sarr">→</span>
+  </div>
+
+  <div class="sc rv" onclick="selectService('Other')">
+    <div class="si">💨</div>
+    <div class="sn">Exhausts</div>
+    <div class="sd">Exhaust checks, repairs and replacement parts where required.</div>
+    <div style="margin-top:10px;color:var(--green);font-family:var(--font-head);font-weight:800;letter-spacing:1px;">Enquire for Price</div>
+    <span class="sarr">→</span>
+  </div>
+
+  <div class="sc rv d1" onclick="selectService('Other')">
+    <div class="si">🚗</div>
+    <div class="sn">Suspension</div>
+    <div class="sd">Suspension checks, shocks, springs and related repair work.</div>
+    <div style="margin-top:10px;color:var(--green);font-family:var(--font-head);font-weight:800;letter-spacing:1px;">Enquire for Price</div>
+    <span class="sarr">→</span>
+  </div>
+
+  <div class="sc rv d2" onclick="selectService('Other')">
+    <div class="si">🔧</div>
+    <div class="sn">Engine Repairs</div>
+    <div class="sd">Engine fault checks and repair advice based on inspection.</div>
+    <div style="margin-top:10px;color:var(--green);font-family:var(--font-head);font-weight:800;letter-spacing:1px;">Enquire for Price</div>
+    <span class="sarr">→</span>
+  </div>
+
+  <div class="sc rv d3" onclick="selectService('Other')">
+    <div class="si">✅</div>
+    <div class="sn">Vehicle Health Checks</div>
+    <div class="sd">Basic visual vehicle health check available for extra peace of mind.</div>
+    <div style="margin-top:10px;color:var(--green);font-family:var(--font-head);font-weight:800;letter-spacing:1px;">Enquire for Price</div>
+    <span class="sarr">→</span>
+  </div>
+
+</div>    </div>
+  </div>
+</section>
+
+
+<!-- BOOKING
+  FUTURE BACKEND: Replace submitBooking() with:
+  fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+  AI RECEPTIONIST: Vapi.ai can POST to the same /api/bookings endpoint
+-->
+<section id="booking" class="section">
+  <div class="container">
+    <div class="book-grid">
+      <div class="rv">
+        <div class="label">Book Online</div>
+        <h2 class="h2">Book Your<br>MOT Today</h2>
+        <p class="sub">Fast online booking. Same-day appointments often available. No hidden charges.</p>
+        <div class="perks">
+          <div class="perk"><div class="pi">⚡</div><div class="pt"><strong>Same Day Available</strong><span>Book before 10am for a same-day slot</span></div></div>
+          <div class="perk"><div class="pi">💷</div><div class="pt"><strong>Transparent Pricing</strong><span>You approve all work before we start</span></div></div>
+          <div class="perk"><div class="pi">📱</div><div class="pt"><strong>Email Confirmation</strong><span>Booking request confirmation sent by email</span></div></div>
+          <div class="perk"><div class="pi">🔒</div><div class="pt"><strong>DVSA Authorised</strong><span>Official test centre — fully certified</span></div></div>
+        </div>
+      </div>
+      <div class="rv d2">
+        <div class="fw">
+         <h3>Request a Booking</h3>
+<form id="bookingForm">         
+<div class="fr">
+
+<div class="fg">
+<label>Full Name *</label>
+<input type="text" id="fn" name="name" placeholder="John Smith">
+</div>
+
+<div class="fg">
+<label>Phone *</label>
+<input type="tel" id="fp" name="phone" placeholder="07700 000000">
+</div>
+
+</div>
+
+<div class="fg">
+<label>Email</label>
+<input type="email" id="femail" name="email" placeholder="john@email.com">
+</div>
+          <div class="fr">
+            <div class="fg"><label>Registration *</label><input type="text" id="fr2" name="registration" placeholder="AB12 CDE"></div>
+            <div class="fg"><label>Preferred Date *</label><input type="date" id="fd" name="date"></div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label>Preferred Time</label>
+              <select id="ft">
+                <option value="">Select time...</option>
+                <option>08:00 – 09:00</option><option>09:00 – 10:00</option>
+                <option>10:00 – 11:00</option><option>11:00 – 12:00</option>
+                <option>13:00 – 14:00</option><option>14:00 – 15:00</option>
+                <option>15:00 – 16:00</option>
+              </select>
+            </div>
+            <div class="fg"><label>Service</label>
+              <select id="fs">
+                <option value="">Select...</option>
+                <option>MOT Test</option><option>MOT + Full Service</option>
+                <option>Diagnostics</option><option>Interim Service</option>
+                <option>Full Service</option><option>Brakes</option>
+                <option>Tyres</option><option>Battery</option>
+                <option>Air Conditioning</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg"><label>Additional Notes</label><textarea id="fno" placeholder="Any specific issues or requests..."></textarea></div>
+          <button class="subbtn" type="submit">✓ &nbsp;Request Booking</button>        
+</form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="ab-grid">
+      <div class="rv">
+        <div class="ab-img-ph">
+  <img src="garage.jpg" alt="Hempshaw Motor" style="width:100%;height:100%;object-fit:cover">
+  <div class="ab-badge"><strong>16+</strong><span>Years<br>Trusted</span></div>
+</div>
+      </div>
+      <div class="rv d2">
+        <div class="label">About Us</div>
+        <h2 class="h2">Stockport's<br>Trusted Garage</h2>
+        <p class="sub">Based on Jones Square, Hempshaw Motor has served the Stockport community since 2008 — combining old-fashioned honesty with modern diagnostic technology.</p>
+        <div class="ab-pts">
+          <div class="ab-pt"><div class="ab-dot"></div><p><strong>Expert Technicians</strong> — DVSA, ATA and manufacturer-certified across all major vehicle brands.</p></div>
+          <div class="ab-pt"><div class="ab-dot"></div><p><strong>Honest Pricing</strong> — Full written estimate before we touch your car. No surprises, ever.</p></div>
+          <div class="ab-pt"><div class="ab-dot"></div><p><strong>Modern Diagnostics</strong> — Dealer-level equipment means we find faults faster and fix first time.</p></div>
+          <div class="ab-pt"><div class="ab-dot"></div><p><strong>Quality Parts</strong> — OEM-equivalent parts on all repairs, with warranties on all work.</p></div>
+        </div>
+        <div class="counters">
+          <div class="ccard"><div class="cn"><span class="count" data-t="4800">0</span><s>+</s></div><div class="cl">Vehicles Serviced</div></div>
+          <div class="ccard"><div class="cn"><span class="count" data-t="3200">0</span><s>+</s></div><div class="cl">MOTs Done</div></div>
+          <div class="ccard"><div class="cn"><span class="count" data-t="16">0</span><s>+</s></div><div class="cl">Years Experience</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section">
+  <div class="container">
+    <div class="rv" style="text-align:center">
+      <div class="label" style="text-align:center">Customer Reviews</div>
+      <h2 class="h2" style="text-align:center">What Our Customers Say</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rc rv">
+        <div class="stars">★★★★★</div>
+        <p class="rt">"Have been using them for years, very competent, reasonable prices, don't try to fool you cos you're female like some garages"</p>
+        <div class="ra"><div class="rav" style="background:var(--green)">JM</div><div><div class="rn">Ria Higham</div><div class="rv2">General repairs & maintenance</div></div></div>
+      </div>
+      <div class="rc rv d2">
+        <div class="stars">★★★★★</div>
+        <p class="rt">"Great service from kal and T. Very professional indeed"</p>
+        <div class="ra"><div class="rav" style="background:#1a4a8a">SK</div><div><div class="rn">Glyn Hayes</div><div class="rv2"></div></div></div>
+      </div>
+      <div class="rc rv d3">
+        <div class="stars">★★★★★</div>
+        <p class="rt">"Family's used Hempshaw for years. Always upfront about costs, never upsell you on work you don't need. Genuinely trustworthy."</p>
+        <div class="ra"><div class="rav" style="background:#444">DP</div><div><div class="rn">David P.</div><div class="rv2">VW Golf — Regular Customer</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+
+    <div class="ct-grid">
+
+      <!-- LEFT SIDE: CONTACT INFO -->
+      <div class="ct-info rv">
+        <div class="label">Get In Touch</div>
+        <h2 class="h2">Contact Us</h2>
+        <p class="sub">Call us, drop in, or fill in the form and we'll get back to you within the hour.</p>
+
+        <div class="ci"><div class="cii">📞</div><div><div class="cil">Phone</div><div class="civ"><a href="tel:01614800682">0161 480 0682</a></div></div></div>
+
+        <div class="ci"><div class="cii">📍</div><div><div class="cil">Address</div><div class="civ">2 Jones Square<br>Stockport, SK1 4LJ</div></div></div>
+
+        <div class="ci"><div class="cii">🕐</div><div>
+          <div class="cil">Opening Hours</div>
+          <div class="hrs" style="margin-top:8px">
+            <div class="hr"><span class="hd">Mon–Fri</span><span class="ht">08:00–18:00</span></div>
+            <div class="hr"><span class="hd">Saturday</span><span class="ht">08:00–14:00</span></div>
+            <div class="hr"><span class="hd">Sunday</span><span class="ht">Closed</span></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- RIGHT SIDE: SEND MESSAGE FORM -->
+      <div class="rv d2">
+        <div class="fw">
+          <h3>Send a Message</h3>
+          <div class="fg"><label>Your Name</label><input type="text" id="cn2" placeholder="John Smith"></div>
+          <div class="fr">
+            <div class="fg"><label>Phone</label><input type="tel" id="cp" placeholder="07700 000000"></div>
+            <div class="fg"><label>Email</label><input type="email" id="ce" placeholder="john@email.com"></div>
+          </div>
+          <div class="fg"><label>Message</label><textarea id="cm2" placeholder="How can we help?" style="min-height:110px"></textarea></div>
+          <button class="subbtn" onclick="submitContact()">Send Message →</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- GOOGLE MAP UNDER BOTH COLUMNS -->
+    <div style="margin-top:35px;text-align:center;">
+      <iframe
+        src="https://www.google.com/maps?q=2%20Jones%20Square%2C%20Stockport%20SK1%204LJ&output=embed"
+        width="75%"
+        height="250"
+        style="border:0;border-radius:12px;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a href="#home" class="logo" style="display:inline-flex">
+          <div class="logo-icon"><svg viewBox="0 0 24 24" fill="#000" width="20" height="20"><path d="M5 11l1.5-4.5h11L19 11M3 17h1v1a1 1 0 002 0v-1h12v1a1 1 0 002 0v-1h1v-5l-2-5H5L3 12v5zm4-2.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm10 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg></div>
+          <div class="logo-txt"><span>Hempshaw</span><span>Motor</span></div>
+        </a>
+        <p>Professional MOT, diagnostics and vehicle servicing in Stockport. Trusted since 2008.</p>
+        <!-- SOCIAL: Replace # with your real social URLs -->
+        <div class="socials">
+  <a href="https://www.facebook.com/0Hempshawmotors" target="_blank" class="soc">f</a>
+  <a href="https://www.instagram.com/hempshawmotor_company_sk?igsh=MTJoYTdlcm5pcTJhcw==" target="_blank" class="soc">📸</a>
+</div>
+      </div>
+      <div class="ft-col"><h4>Quick Links</h4><ul>
+        <li><a href="#home">Home</a></li><li><a href="#services">Services</a></li>
+        <li><a href="#booking">Book MOT</a></li>
+        <li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+      </ul></div>
+      <div class="ft-col"><h4>Services</h4><ul>
+        <li><a href="#services">MOT Testing</a></li><li><a href="#services">Diagnostics</a></li>
+        <li><a href="#services">Servicing</a></li><li><a href="#services">Brakes & Tyres</a></li>
+        <li><a href="#services">Air Con</a></li><li><a href="#services">Engine Repairs</a></li>
+      </ul></div>
+      <div class="ft-col"><h4>Contact</h4><ul>
+        <li><a href="tel:01614800682">0161 480 0682</a></li>
+        <li><a href="#">2 Jones Square</a></li>
+        <li><a href="#">Stockport SK1 4LJ</a></li>
+        <li><a href="#">Mon–Fri: 08:00–18:00</a></li>
+        <li><a href="#">Sat: 08:00–14:00</a></li>
+      </ul></div>
+    </div>
+    <div class="ft-bot">
+      <p>© 2026 Hempshaw Motor. All rights reserved. | <a href="#">Privacy Policy</a></p>
+      <p>DVSA Authorised Test Centre · Registered in England</p>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOKING SUCCESS POPUP -->
+<div class="pop" id="pop">
+  <div class="pop-card">
+    <div class="ico">✅</div>
+    <h3>Booking Received!</h3>
+    <p>A member of our team will confirm your appointment by email or phone shortly.</p>
+    <p style="color:var(--green);font-weight:600;font-size:.88rem;margin-bottom:20px">0161 480 0682</p>
+    <button class="subbtn" onclick="closePop()">Close</button>
+  </div>
+</div>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>40));
+
+// MOBILE MENU
+document.getElementById('tog').addEventListener('click',()=>document.getElementById('mob').classList.toggle('open'));
+function cm(){document.getElementById('mob').classList.remove('open')}
+
+// REVEAL ON SCROLL
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// COUNTERS
+let counted=false;
+function runCounters(){
+  if(counted)return;counted=true;
+  document.querySelectorAll('.count').forEach(el=>{
+    const t=+el.dataset.t,dur=1800,step=t/(dur/16);let c=0;
+    const i=setInterval(()=>{c+=step;if(c>=t){c=t;clearInterval(i)}el.textContent=Math.floor(c).toLocaleString()},16);
+  });
+}
+new IntersectionObserver(e=>{if(e[0].isIntersecting)runCounters()},{threshold:.3}).observe(document.getElementById('about'));
+
+
+  
+// BOOKING SUBMIT
+// FUTURE: replace with fetch('/api/bookings',{method:'POST',body:JSON.stringify(data),...})
+const bookingForm = document.getElementById("bookingForm");
+
+if (bookingForm) {
+  bookingForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    alert("Booking form is sending");
+
+    const data = {
+      type: "booking",
+      name: document.getElementById("fn").value,
+      phone: document.getElementById("fp").value,
+      email: document.getElementById("femail").value,
+      registration: document.getElementById("fr2").value,
+      date: document.getElementById("fd").value,
+      time: document.getElementById("ft").value,
+      service: document.getElementById("fs").value,
+      notes: document.getElementById("fno").value
+    };
+
+    try {
+      await fetch("https://hook.eu1.make.com/kj0b383ukyewaqutc3iwb98qxv4db2gc", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      alert("Booking sent successfully!");
+      bookingForm.reset();
+
+    } catch(error) {
+      console.error(error);
+      alert("Booking failed to send.");
+    }
+  });
+}
+
+alert("Booking sent successfully!");
+
+document.getElementById("bookingForm").reset();
+
+
+function closePop(){document.getElementById('pop').classList.remove('show')}
+function selectService(serviceName) {
+  const serviceDropdown = document.getElementById("fs");
+
+  if (serviceDropdown) {
+    serviceDropdown.value = serviceName;
+  }
+
+  document.getElementById("booking").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+async function submitContact(){
+
+  const data = {
+    type: "contact_message",
+    name: document.getElementById("cn2").value,
+    phone: document.getElementById("cp").value,
+    email: document.getElementById("ce").value,
+    message: document.getElementById("cm2").value
+  };
+
+  if(!data.name || !data.message){
+    alert("Please enter your name and message.");
+    return;
+  }
+
+  try {
+
+    await fetch("https://hook.eu1.make.com/kj0b383ukyewaqutc3iwb98qxv4db2gc", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    alert("Message sent successfully!");
+
+    document.getElementById("cn2").value = "";
+    document.getElementById("cp").value = "";
+    document.getElementById("ce").value = "";
+    document.getElementById("cm2").value = "";
+
+  } catch(error) {
+
+    console.error(error);
+    alert("Message failed to send.");
+
+  }
+}
+
+// SET MIN DATE
+const di=document.getElementById('fd');
+if(di)di.min=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
